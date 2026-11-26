@@ -1,0 +1,51 @@
+# Instructions for the AI agent
+
+This repo (`Sumanto0e/in-this-town-roblox`) is **the source of truth** for making "In This Town" shorts.
+It started from a shared kit zip, but it has been changed a lot since. **Do not use the original kit zip any more,
+even if one is attached.** Clone this repo, read this file and `README.md`, and work from here. When you are done,
+commit and push your new story files, any engine changes and the finished video back to this repo.
+
+## What changed from the original kit (read this first)
+
+| Area | Original kit | This repo |
+|---|---|---|
+| Voice | free edge-tts (blocked in cloud sessions) | **Fish Audio** connector, voice **"Verity"** (`711cf3ed00ab441a8f54a45058047b7a`), one take of the whole script, then pitch down with `"pitch": 0.805` (≈ 3.75 semitones lower, the owner's chosen sound) |
+| Word timings | edge-tts word boundaries | `rt_voice_fish.py` (finds the pauses in the take and lines them up with the punctuation) |
+| Faces | the kit's anime eyes, the same for everyone who has the kit | **our own face style** in `rt_faces_city.py` (bean eyes with glints, blush, small mouth). Use it for every new story: `"textures": "rt_faces_city.py"` in the story json |
+| Hair / cast | kit hair styles (`spiky`, `short`, `long`, `bun`, `nightcap`, `copcap`) | **our own hair styles** in `stories/endless_sunset.py`: `bob`, `curtain`, `afro`, `beanie`, `capback`, `buzz`, `pony`, plus `glasses`, `hoodie`, `headphones`, `scarf`, `backpack`, `phone`. New stories should use these (copy the helpers) and new colour combos, not the kit's cast |
+| Town | the kit's suburban street + rooms | also **`rt_city.py`**: a modern aesthetic city (glass towers with lit windows, neon shop signs, avenue to the horizon, sunset sky, sun disc, lamps, benches, cars, `E.MOODS["sunset"]`). Prefer it, or build a new set in the same way |
+| Captions font | Segoe UI Black (Windows only) | falls back to Inter Black / DejaVu Sans Bold automatically |
+| Render | Blender 5.2 on Windows, 60 fps | also runs with the pip `bpy` module (`pip install bpy==5.2.5`). On a CPU-only machine use `"samples": 4`, `"render_scale": 50`, `"every": 2` (15 fps motion, upscaled to 1080x1920 in finish), which takes about 7–10 s per frame |
+
+## The owner's preferences
+
+- Talks in Indonesian (casual). Videos are in **English**.
+- Wants it **fast and cheap**: keep scripts short (about 60–70 words, 15–20 s), one Fish take per video (~300–450 credits, free plan, 500 bytes max per call).
+- Wants **original-looking** characters and places, not the kit's defaults, so the videos don't look like everyone else's.
+- Likes the aesthetic modern city at sunset (`stories/endless_sunset.*`).
+- After a video, offer the YouTube / Instagram / TikTok title + description + hashtags (format in README).
+
+## When the user gives you an idea (or asks you for one)
+
+1. **Write the words** in `stories/<short_name>.json` (copy `stories/endless_sunset.json`).
+   - Line 1 states the rule: "In this town, ...". Then two or three quick jokes about how people live with the rule.
+   - Then "I ...", something goes wrong, a twist. The last line runs straight back into the first, so the short loops ("Because...").
+   - One shot per phrase, 11–15 shots. Show the user the lines, then carry on without waiting unless they object.
+2. **Make the voice** with the Fish Audio connector: `text_to_speech` with the whole script as one text and `voice_id` 711cf3ed00ab441a8f54a45058047b7a. Download `audio_url` to `build/fish_raw.mp3` (the `platform.r2.fish.audio` host is reachable). Never call it twice for the same text.
+   Then `python rt_voice_fish.py stories/<name>.json build/fish_raw.mp3 build`, check the printed shot timings, and set `"seconds"` to the voice length + about 0.5 s. Pitch is applied by make.py, or by hand:
+   `ffmpeg -i build/vo_original.wav -af "rubberband=pitch=0.805:formant=preserved:pitchq=quality,alimiter=limit=0.89" build/vo.wav`
+3. **Write the pictures** in `stories/<name>.py` by copying `stories/endless_sunset.py` (city) or `stories/floor_is_lava.py` (street + rooms). Change the cast colours/hair/accessories and every shot.
+   - Every shot sets the mood, who is on screen (`E.use(...)`), each character's position, pose and face, and the camera.
+   - Portrait frames are narrow: keep the action near the camera's line of sight. Change camera height and distance every shot.
+   - Swap the face on the beat. Face names are in `FACE_NAMES` (rt_engine.py); in our style `wired` = sparkly star eyes (awe), `mom` = content closed eyes, `c_tired` = exhausted.
+   - New signs/posters: draw them in `rt_faces_city.py` (or a new textures script) and point `"textures"` at it.
+4. **Textures:** `python rt_faces.py && python rt_faces_city.py`.
+5. **Check pictures first:** `python rt_render.py -- stories/<name>.json --stills --scale 50` (or with Blender), then `python rt_sheet.py 6` and look at every `build/stills/_sheet*.jpg`. Common problems seen so far: camera inside a lamp pole / toy chest / bed, median trees blocking the avenue, characters outside the narrow frame, faces facing away or upside down. Fix and re-render only the broken shots with `--only id1,id2`.
+6. **Render + finish:** `python make.py stories/<name>.json` (or run `rt_render.py --scale 50 --part 0/2` in the background and then `rt_finish.py`). Long renders: keep checking in the foreground; background jobs die a few minutes after your reply ends.
+7. Look at a few frames of `build/FINAL.mp4`, copy it to `videos/<name>.mp4`, send it to the user, then **commit and push** (`build/` is ignored).
+
+## Keep the look right
+
+- Roblox-like proportions, dark or strong clothes, texture on every surface, crisp block edges.
+- Voice only: no sound effects, no music.
+- Keep `rt_engine.py` and `rt_city.py` story-free. Story things go in the story's own `.py`.

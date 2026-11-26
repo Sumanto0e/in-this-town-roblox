@@ -1,0 +1,76 @@
+{
+ "title": "In This Town, The Floor Is Lava Every Tuesday",
+ "voice": "fish:Verity",
+ "pitch": 0.805,
+ "seconds": 16.5,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "fx": {
+  "speed_lines": true,
+  "flash_into": [
+   "rule",
+   "nothing",
+   "keep"
+  ]
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "line": "In this town,"
+  },
+  {
+   "id": "rule",
+   "line": "every Tuesday, the floor is lava."
+  },
+  {
+   "id": "noon",
+   "line": "At noon, the whole town jumps."
+  },
+  {
+   "id": "mail",
+   "line": "The mailman delivers from his car roof."
+  },
+  {
+   "id": "mom",
+   "line": "Mom lives on the couch now."
+  },
+  {
+   "id": "dad",
+   "line": "My dad sleeps on the bookshelf."
+  },
+  {
+   "id": "over",
+   "line": "But this Tuesday, I overslept."
+  },
+  {
+   "id": "step",
+   "line": "I stepped right onto the floor."
+  },
+  {
+   "id": "nothing",
+   "line": "Nothing happened."
+  },
+  {
+   "id": "floor",
+   "line": "It was just floor."
+  },
+  {
+   "id": "stare",
+   "line": "Then the whole street slowly turned to me,"
+  },
+  {
+   "id": "whisper",
+   "line": "and whispered,"
+  },
+  {
+   "id": "keep",
+   "line": "Keep jumping."
+  },
+  {
+   "id": "loop",
+   "line": "Because..."
+  }
+ ]
+}

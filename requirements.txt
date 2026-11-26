@@ -1,0 +1,7 @@
+edge-tts
+numpy
+opencv-python
+pillow
+skia-python
+librosa
+# bpy==5.2.5   (only if you have no Blender install)

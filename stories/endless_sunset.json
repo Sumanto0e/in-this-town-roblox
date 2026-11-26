@@ -1,0 +1,69 @@
+{
+ "title": "In This Town, The Sun Only Sets If Everyone Is Watching",
+ "voice": "fish:Verity",
+ "pitch": 0.805,
+ "seconds": 16.5,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "textures": "rt_faces_city.py",
+ "fx": {
+  "speed_lines": true,
+  "flash_into": [
+   "rule",
+   "froze",
+   "turn"
+  ]
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "line": "In this town,"
+  },
+  {
+   "id": "rule",
+   "line": "the sun only sets if everyone is watching."
+  },
+  {
+   "id": "six",
+   "line": "At six, the whole city stops."
+  },
+  {
+   "id": "cars",
+   "line": "Cars park in the middle of the road."
+  },
+  {
+   "id": "phones",
+   "line": "Phones go down."
+  },
+  {
+   "id": "pigeons",
+   "line": "Even the pigeons look up."
+  },
+  {
+   "id": "me",
+   "line": "But today, I looked away for one second."
+  },
+  {
+   "id": "froze",
+   "line": "The sun froze."
+  },
+  {
+   "id": "half",
+   "line": "Halfway down."
+  },
+  {
+   "id": "turn",
+   "line": "The whole city slowly turned to me."
+  },
+  {
+   "id": "years",
+   "line": "It's been sunset for three years now."
+  },
+  {
+   "id": "loop",
+   "line": "Because..."
+  }
+ ]
+}
