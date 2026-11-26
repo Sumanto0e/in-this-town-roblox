@@ -54,6 +54,10 @@ def assign(gl, cands, lo_w, hi_w, lo_t, hi_t, must):
         k-=1
     return res[::-1]
 big=[g for g in gaps if g[1]-g[0]>=28]
+n_strong=sum(1 for c in range(N-1) if brk(words[c][1])==2 or (brk(words[c][1])==1 and words[c+1][1][0].isupper() and words[c+1][1]!="I"))
+if len(big)<n_strong*0.7:   # fast voices barely pause: take the n longest pauses instead (at least 0.08 s each)
+    big=sorted(sorted([g for g in gaps if g[1]-g[0]>=8],key=lambda g:g[0]-g[1])[:n_strong])
+    print("fast voice: using the",len(big),"longest pauses")
 strong=lambda c: brk(words[c][1])==2 or (brk(words[c][1])==1 and c+1<N and words[c+1][1][0].isupper() and words[c+1][1] not in ("I",))
 m1=assign(big,cand,0,N,S0,S1,strong)
 for g,c in m1: print("  gap %.2f-%.2f after %r"%(g[0]/100,g[1]/100,words[c][1]))

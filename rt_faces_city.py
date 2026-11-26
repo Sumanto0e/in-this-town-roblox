@@ -130,10 +130,36 @@ def led(name, text, col=(255, 120, 70), w=900, h=360, sub=None):
     s.makeImageSnapshot().save(os.path.join(TEX, name + ".png"), skia.kPNG)
 
 
+
+def phone_screen(name, kind):
+    """Phone screens: a shy face with a heart, a love message bubble, or a 2% battery warning."""
+    w, h = 540, 1000; s = skia.Surface(w, h); c = s.getCanvas()
+    c.clear(skia.Color(255, 214, 228) if kind != "battery" else skia.Color(40, 22, 30))
+    if kind == "love":
+        c.save(); c.translate(270 - 256, 380 - 290); c.translate(256, 290); c.scale(1.4, 1.4); c.translate(-256, -290); draw(c, "mom"); c.restore()
+        hp = skia.Path(); hp.moveTo(270, 840); hp.cubicTo(120, 730, 170, 610, 270, 680); hp.cubicTo(370, 610, 420, 730, 270, 840)
+        c.drawPath(hp, P(skia.Color(255, 70, 130)))
+    elif kind == "msg":
+        c.drawRoundRect(skia.Rect.MakeLTRB(40, 300, 500, 640), 60, 60, P(skia.Color(255, 255, 255)))
+        f = tf(64); y = 410
+        for t in ("I've loved", "you for", "years ♥"):
+            tw = f.measureText(t); c.drawString(t, 270 - tw / 2, y, f, P(skia.Color(230, 40, 110))); y += 84
+        f2 = tf(40, False); c.drawString("Phone · now", 60, 270, f2, P(skia.Color(120, 70, 90)))
+    else:
+        c.drawRoundRect(skia.Rect.MakeLTRB(120, 300, 400, 460), 24, 24, P(skia.Color(255, 255, 255), 14, False))
+        c.drawRect(skia.Rect.MakeLTRB(400, 350, 424, 410), P(skia.Color(255, 255, 255)))
+        c.drawRect(skia.Rect.MakeLTRB(140, 320, 156, 440), P(skia.Color(255, 50, 60)))
+        f = tf(150); t = "2%"; tw = f.measureText(t); c.drawString(t, 270 - tw / 2, 680, f, P(skia.Color(255, 60, 70)))
+    c.drawRoundRect(skia.Rect.MakeLTRB(6, 6, w - 6, h - 6), 50, 50, P(skia.Color(20, 20, 26), 12, False))
+    s.makeImageSnapshot().save(os.path.join(TEX, name + ".png"), skia.kPNG)
+
+
 if __name__ == "__main__":
     faces()
     neon("neon_boba", "BOBA", (255, 110, 200)); neon("neon_cafe", "CAFE", (255, 200, 90)); neon("neon_open", "OPEN 24/7", (90, 230, 255))
     neon("neon_ramen", "RAMEN", (255, 90, 80)); neon("neon_vinyl", "VINYL", (180, 130, 255)); neon("neon_flowers", "FLOWERS", (120, 255, 170))
     led("clock_559", "5:59"); led("clock_600", "6:00", (255, 210, 90))
     led("day_counter", "DAY 1,095", (255, 150, 90), w=1200, sub="OF SUNSET")
+    led("clock_1200", "12:00", (255, 90, 120))
+    phone_screen("phone_love", "love"); phone_screen("phone_msg", "msg"); phone_screen("phone_battery", "battery")
     print("city textures in", TEX)

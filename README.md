@@ -13,6 +13,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `last_one_awake.mp4` | `stories/last_one_awake.*` | the kit's example (kit faces + street) |
 | `floor_is_lava.mp4` | `stories/floor_is_lava.*` | street + rooms, lava slab, crates, tall bookshelf |
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
+| `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
 
 ## Added files
 
@@ -20,9 +21,10 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 |---|---|
 | `rt_voice_fish.py` | Word timings + pause trimming for one Fish Audio take (`build/fish_raw.mp3`) |
 | `rt_faces_city.py` | Our own face sheet (same 16 names) + neon shop signs, LED clock signs, banners |
-| `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `car()` hatchbacks, `sunset` moods |
+| `rt_cast.py` | Our own hair styles, accessories, hearts and pigeons for `rt_engine.Char` |
+| `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `City.night()` / `windows(k)` / `lamps(k)`, `car()` hatchbacks, `sunset` and `city_night` moods |
 
-Story json extras: `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
+Story json extras: `"voice_id"` (Fish voice), `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
 
 ## Quick start in a Linux / cloud session (no Blender install)
 

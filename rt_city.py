@@ -14,6 +14,7 @@ PAVE_Z = 0.3
 SUN_X = 900.0
 
 E.MOODS["sunset"] = ((255, 150, 112), (84, 66, 150), 1.0, (255, 176, 150), 0.42, 4.2, (255, 150, 86), (7, 90), 0.30, (190, 150, 230))
+E.MOODS["city_night"] = ((70, 50, 120), (10, 10, 34), 1.0, (130, 120, 200), 0.30, 0.6, (160, 170, 240), (40, 200), 0.18, (150, 130, 230))
 E.MOODS["sunset_room"] = ((255, 150, 112), (84, 66, 150), 1.0, (255, 196, 170), 0.40, 2.6, (255, 150, 86), (12, 90), 0.42, (210, 170, 240))
 
 
@@ -41,6 +42,7 @@ def window_mat(name, glass, frame, lit=(255, 196, 120), lit_share=0.35, cell=(2.
     nt.links.new(mx2.outputs[2], b.inputs["Base Color"])
     b.inputs["Emission Color"].default_value = lin(lit)
     em = nt.nodes.new("ShaderNodeMath"); em.operation = "MULTIPLY"; em.inputs[1].default_value = emit_k; nt.links.new(litm.outputs[0], em.inputs[0])
+    m["emk_node"] = em.name; m["emk"] = emit_k
     nt.links.new(em.outputs[0], b.inputs["Emission Strength"])
     E.G.mats[name] = m
     return m
@@ -157,6 +159,15 @@ class City:
         """k = 1 high above the skyline, 0.5 touching the horizon, 0 gone. Halfway = centre on the horizon."""
         z = lerp_sun(k)
         self.sun.location = (SUN_X, 0, z); self.halo.location = (SUN_X + 20, 0, z)
+
+    def windows(self, k):
+        """Scale how bright the lit windows are (1 = as built; about 2.5 at night)."""
+        for m in bpy.data.materials:
+            if "emk_node" in m: m.node_tree.nodes[m["emk_node"]].inputs[1].default_value = m["emk"] * k
+
+    def night(self, k=1.0):
+        """Midnight: sun gone, lamps and windows up. Use with E.mood("city_night")."""
+        self.set_sun(0.0); self.lamps(1.4 * k); self.windows(1.0 + 1.6 * k)
 
     def lamps(self, k):
         E.set_emit(self.lamp_mat, 6.0 * k)

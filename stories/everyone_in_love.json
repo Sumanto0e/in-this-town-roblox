@@ -1,0 +1,32 @@
+{
+ "title": "In This Town, Everyone Falls In Love. Except Me.",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "seconds": 18.5,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "textures": "rt_faces_city.py",
+ "fx": {"speed_lines": true, "flash_into": ["rule", "buzz", "married"]},
+ "shots": [
+  {"id": "hook",    "line": "Everyone in my town is in love."},
+  {"id": "except",  "line": "Except me."},
+  {"id": "rule",    "line": "In this town, you fall in love the second you turn eighteen."},
+  {"id": "baker",   "line": "The baker married his bread."},
+  {"id": "mail",    "line": "The mailman married the mailbox."},
+  {"id": "grandma", "line": "Grandma fell for a traffic light."},
+  {"id": "happy",   "line": "They're very happy."},
+  {"id": "wait",    "line": "On my birthday, I waited all day."},
+  {"id": "nothing", "line": "Nothing."},
+  {"id": "faces",   "line": "I checked every face in the city."},
+  {"id": "nothing2","line": "Nothing."},
+  {"id": "buzz",    "line": "Then, at midnight, my phone buzzed."},
+  {"id": "phone",   "line": "It was my phone."},
+  {"id": "said",    "line": "It said, I've loved you for years."},
+  {"id": "married", "line": "Now we're married."},
+  {"id": "battery", "line": "She's at two percent."},
+  {"id": "loop",    "line": "Because..."}
+ ]
+}

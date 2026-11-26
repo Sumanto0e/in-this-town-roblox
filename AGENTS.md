@@ -9,11 +9,11 @@ commit and push your new story files, any engine changes and the finished video 
 
 | Area | Original kit | This repo |
 |---|---|---|
-| Voice | free edge-tts (blocked in cloud sessions) | **Fish Audio** connector, voice **"Verity"** (`711cf3ed00ab441a8f54a45058047b7a`), one take of the whole script, then pitch down with `"pitch": 0.805` (≈ 3.75 semitones lower, the owner's chosen sound) |
-| Word timings | edge-tts word boundaries | `rt_voice_fish.py` (finds the pauses in the take and lines them up with the punctuation) |
+| Voice | free edge-tts (blocked in cloud sessions) | **Fish Audio** connector, one take of the whole script. **Latest choice: "roblox rant"** (`5355e61fa47849b4bac5a3417837eb58`, the fast Roblox-rant style) with `"pitch": 1.0`. Earlier videos used "Verity" (`711cf3ed00ab441a8f54a45058047b7a`) with `"pitch": 0.805`. Put the id in the story json as `"voice_id"` |
+| Word timings | edge-tts word boundaries | `rt_voice_fish.py` (finds the pauses in the take and lines them up with the punctuation; for fast voices that barely pause it uses the N longest pauses, N = number of sentence ends) |
 | Faces | the kit's anime eyes, the same for everyone who has the kit | **our own face style** in `rt_faces_city.py` (bean eyes with glints, blush, small mouth). Use it for every new story: `"textures": "rt_faces_city.py"` in the story json |
-| Hair / cast | kit hair styles (`spiky`, `short`, `long`, `bun`, `nightcap`, `copcap`) | **our own hair styles** in `stories/endless_sunset.py`: `bob`, `curtain`, `afro`, `beanie`, `capback`, `buzz`, `pony`, plus `glasses`, `hoodie`, `headphones`, `scarf`, `backpack`, `phone`. New stories should use these (copy the helpers) and new colour combos, not the kit's cast |
-| Town | the kit's suburban street + rooms | also **`rt_city.py`**: a modern aesthetic city (glass towers with lit windows, neon shop signs, avenue to the horizon, sunset sky, sun disc, lamps, benches, cars, `E.MOODS["sunset"]`). Prefer it, or build a new set in the same way |
+| Hair / cast | kit hair styles (`spiky`, `short`, `long`, `bun`, `nightcap`, `copcap`) | **`rt_cast.py`**: our own hair styles `bob`, `curtain`, `afro`, `beanie`, `capback`, `buzz`, `pony` (or `none`), plus `glasses`, `hoodie`, `headphones`, `scarf`, `backpack`, `phone`, `cap_front`, `chef_hat`, `party_hat`, `suit`, and props `heart()`, `pigeon()`. Import them (`from rt_cast import ...`) and use new colour combos, not the kit's cast |
+| Town | the kit's suburban street + rooms | also **`rt_city.py`**: a modern aesthetic city (glass towers with lit windows, neon shop signs, avenue to the horizon, sunset sky, sun disc, lamps, benches, cars, `E.MOODS["sunset"]`, and midnight: `E.mood("city_night"); city.night()`). Prefer it, or build a new set in the same way |
 | Captions font | Segoe UI Black (Windows only) | falls back to Inter Black / DejaVu Sans Bold automatically |
 | Render | Blender 5.2 on Windows, 60 fps | also runs with the pip `bpy` module (`pip install bpy==5.2.5`). On a CPU-only machine use `"samples": 4`, `"render_scale": 50`, `"every": 2` (15 fps motion, upscaled to 1080x1920 in finish), which takes about 7–10 s per frame |
 
@@ -22,19 +22,19 @@ commit and push your new story files, any engine changes and the finished video 
 - Talks in Indonesian (casual). Videos are in **English**.
 - Wants it **fast and cheap**: keep scripts short (about 60–70 words, 15–20 s), one Fish take per video (~300–450 credits, free plan, 500 bytes max per call).
 - Wants **original-looking** characters and places, not the kit's defaults, so the videos don't look like everyone else's.
-- Likes the aesthetic modern city at sunset (`stories/endless_sunset.*`).
+- Likes the aesthetic modern city at sunset (`stories/endless_sunset.*`) and silly + romantic stories with a hook in the first second (`stories/everyone_in_love.*`, about 85 words / 18 s with the fast voice).
 - After a video, offer the YouTube / Instagram / TikTok title + description + hashtags (format in README).
 
 ## When the user gives you an idea (or asks you for one)
 
 1. **Write the words** in `stories/<short_name>.json` (copy `stories/endless_sunset.json`).
-   - Line 1 states the rule: "In this town, ...". Then two or three quick jokes about how people live with the rule.
+   - A hook line can come first ("Everyone in my town is in love. Except me."), then the rule: "In this town, ...". Then two or three quick jokes about how people live with the rule.
    - Then "I ...", something goes wrong, a twist. The last line runs straight back into the first, so the short loops ("Because...").
    - One shot per phrase, 11–15 shots. Show the user the lines, then carry on without waiting unless they object.
-2. **Make the voice** with the Fish Audio connector: `text_to_speech` with the whole script as one text and `voice_id` 711cf3ed00ab441a8f54a45058047b7a. Download `audio_url` to `build/fish_raw.mp3` (the `platform.r2.fish.audio` host is reachable). Never call it twice for the same text.
+2. **Make the voice** with the Fish Audio connector: `text_to_speech` with the whole script as one text (max 500 bytes on the free plan) and the story's `voice_id` (default: roblox rant 5355e61fa47849b4bac5a3417837eb58, or whatever voice the user names: find it with `search_voices`). Download `audio_url` to `build/fish_raw.mp3` (the `platform.r2.fish.audio` host is reachable). Never call it twice for the same text.
    Then `python rt_voice_fish.py stories/<name>.json build/fish_raw.mp3 build`, check the printed shot timings, and set `"seconds"` to the voice length + about 0.5 s. Pitch is applied by make.py, or by hand:
    `ffmpeg -i build/vo_original.wav -af "rubberband=pitch=0.805:formant=preserved:pitchq=quality,alimiter=limit=0.89" build/vo.wav`
-3. **Write the pictures** in `stories/<name>.py` by copying `stories/endless_sunset.py` (city) or `stories/floor_is_lava.py` (street + rooms). Change the cast colours/hair/accessories and every shot.
+3. **Write the pictures** in `stories/<name>.py` by copying `stories/everyone_in_love.py` (city, day + night, many props) or `stories/endless_sunset.py` (city) or `stories/floor_is_lava.py` (street + rooms). Change the cast colours/hair/accessories and every shot.
    - Every shot sets the mood, who is on screen (`E.use(...)`), each character's position, pose and face, and the camera.
    - Portrait frames are narrow: keep the action near the camera's line of sight. Change camera height and distance every shot.
    - Swap the face on the beat. Face names are in `FACE_NAMES` (rt_engine.py); in our style `wired` = sparkly star eyes (awe), `mom` = content closed eyes, `c_tired` = exhausted.
