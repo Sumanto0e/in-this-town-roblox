@@ -154,7 +154,24 @@ def phone_screen(name, kind):
     s.makeImageSnapshot().save(os.path.join(TEX, name + ".png"), skia.kPNG)
 
 
+RAINBOW = [(228, 40, 50), (255, 140, 20), (255, 222, 40), (30, 170, 70), (40, 90, 230), (130, 40, 170)]
+
+
+def rainbow_sign(name, text, sub=None, w=1200, h=480):
+    """A billboard: six rainbow stripes behind a dark rounded panel with big white text (and an optional sub line)."""
+    s = skia.Surface(w, h); c = s.getCanvas()
+    for k, col in enumerate(RAINBOW): c.drawRect(skia.Rect.MakeLTRB(0, k * h / 6, w, (k + 1) * h / 6 + 1), P(skia.Color(*col)))
+    c.drawRoundRect(skia.Rect.MakeLTRB(60, 70, w - 60, h - 70), 50, 50, P(skia.Color(20, 16, 28, 225)))
+    f = tf(150 if not sub else 130); tw = f.measureText(text); y = h / 2 + 52 if not sub else h / 2 + 10
+    glow = skia.Paint(AntiAlias=True, Color=skia.Color(255, 160, 220), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16))
+    c.drawString(text, w / 2 - tw / 2, y, f, glow); c.drawString(text, w / 2 - tw / 2, y, f, P(WHITE))
+    if sub:
+        f2 = tf(92); t2 = f2.measureText(sub); c.drawString(sub, w / 2 - t2 / 2, h - 110, f2, P(skia.Color(255, 222, 40)))
+    s.makeImageSnapshot().save(os.path.join(TEX, name + ".png"), skia.kPNG)
+
+
 if __name__ == "__main__":
+    rainbow_sign("pride_sign", "PRIDE MONTH", "JAN - DEC")
     faces()
     neon("neon_boba", "BOBA", (255, 110, 200)); neon("neon_cafe", "CAFE", (255, 200, 90)); neon("neon_open", "OPEN 24/7", (90, 230, 255))
     neon("neon_ramen", "RAMEN", (255, 90, 80)); neon("neon_vinyl", "VINYL", (180, 130, 255)); neon("neon_flowers", "FLOWERS", (120, 255, 170))

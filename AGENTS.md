@@ -38,7 +38,9 @@ commit and push your new story files, any engine changes and the finished video 
    - Every shot sets the mood, who is on screen (`E.use(...)`), each character's position, pose and face, and the camera.
    - Portrait frames are narrow: keep the action near the camera's line of sight. Change camera height and distance every shot.
    - Swap the face on the beat. Face names are in `FACE_NAMES` (rt_engine.py); in our style `wired` = sparkly star eyes (awe), `mom` = content closed eyes, `c_tired` = exhausted.
-   - New signs/posters: draw them in `rt_faces_city.py` (or a new textures script) and point `"textures"` at it.
+   - New signs/posters: draw them in `rt_faces_city.py` (or a new textures script) and point `"textures"` at it. `rainbow_sign(name, text, sub)` makes a rainbow-striped billboard.
+   - Scale check: characters are bigger than they look in code. A standing face sits at about z 4.2–4.6 (z 5.2 on the 0.8 crate); for a waist-up two-shot keep the camera 8+ units away at fov ~46, or faces get cut off.
+   - A crowd placed with `yaw_to(target - pos)` faces the target; do not add 180.
 4. **Textures:** `python rt_faces.py && python rt_faces_city.py`.
 5. **Check pictures first:** `python rt_render.py -- stories/<name>.json --stills --scale 50` (or with Blender), then `python rt_sheet.py 6` and look at every `build/stills/_sheet*.jpg`. Common problems seen so far: camera inside a lamp pole / toy chest / bed, median trees blocking the avenue, characters outside the narrow frame, faces facing away or upside down. Fix and re-render only the broken shots with `--only id1,id2`.
 6. **Render + finish:** `python make.py stories/<name>.json` (or run `rt_render.py --scale 50 --part 0/2` in the background and then `rt_finish.py`). Long renders: keep checking in the foreground; background jobs die a few minutes after your reply ends.

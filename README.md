@@ -14,6 +14,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `floor_is_lava.mp4` | `stories/floor_is_lava.*` | street + rooms, lava slab, crates, tall bookshelf |
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
 | `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
+| `everyone_is_gay.mp4` | `stories/everyone_is_gay.*` | city at sunset, rainbow crosswalk + lamp-pole flags, three-tier wedding cake with two tiny grooms, rainbow confetti, crate stage, `pride_sign` billboard (`rainbow_sign()` in `rt_faces_city.py`), roblox rant voice, 13.8 s |
 
 ## Key art (stills, no voice)
 
@@ -26,7 +27,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | File | What it does |
 |---|---|
 | `rt_voice_fish.py` | Word timings + pause trimming for one Fish Audio take (`build/fish_raw.mp3`) |
-| `rt_faces_city.py` | Our own face sheet (same 16 names) + neon shop signs, LED clock signs, banners |
+| `rt_faces_city.py` | Our own face sheet (same 16 names) + neon shop signs, LED clock signs, banners, `rainbow_sign(name, text, sub)` rainbow billboards |
 | `rt_cast.py` | Our own hair styles, accessories, hearts and pigeons for `rt_engine.Char` |
 | `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `City.night()` / `windows(k)` / `lamps(k)`, `car()` hatchbacks, `sunset` and `city_night` moods |
 

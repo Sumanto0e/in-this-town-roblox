@@ -1,0 +1,27 @@
+{
+ "title": "In This Town, Everyone Is Gay. Except Me.",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "seconds": 13.8,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "textures": "rt_faces_city.py",
+ "fx": {"speed_lines": true, "flash_into": ["rule", "straight", "hold"]},
+ "shots": [
+  {"id": "hook",     "line": "Everyone in my town is gay."},
+  {"id": "except",   "line": "Except me."},
+  {"id": "rule",     "line": "In this town, the crosswalks are rainbows."},
+  {"id": "cake",     "line": "Every wedding cake has two grooms."},
+  {"id": "pride",    "line": "Pride Month lasts all year."},
+  {"id": "cameout",  "line": "So I came out."},
+  {"id": "straight", "line": "As straight."},
+  {"id": "gasp",     "line": "Everyone gasped."},
+  {"id": "party",    "line": "Then they threw me a party anyway."},
+  {"id": "hold",     "line": "Then my best friend held my hand."},
+  {"id": "backflip", "line": "And my heart did a backflip."},
+  {"id": "loop",     "line": "So now I keep telling myself..."}
+ ]
+}
