@@ -19,7 +19,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 
 | Output | Files | How |
 |---|---|---|
-| `art/rio_nights/` (Roblox game icon 512/1024 + 1920x1080 thumbnail for "Rio Nights") | `stories/rio_nights_art.py`, `stories/rio_nights_title.py` | `python rt_faces.py && python rt_faces_city.py`, then `python stories/rio_nights_art.py --scale 100 --samples 24` (about 2.5 min on CPU) and `python stories/rio_nights_title.py --name NIGHTBAY --lines NIGHT,BAY` (any title). City at night from a jungle headland: curved bay with beach lamps, hillside houses, mountains, moon. Quick check: `--scale 30 --samples 4` |
+| `art/rio_nights/`, `art/nightbay/` (Roblox game icon 512/1024 + 1920x1080 thumbnail; the game was renamed from Rio Nights to Nightbay) | `stories/rio_nights_art.py`, `stories/rio_nights_title.py` | `python rt_faces.py && python rt_faces_city.py`, then `python stories/rio_nights_art.py --scale 100 --samples 24` (about 2.5 min on CPU) and `python stories/rio_nights_title.py --name NIGHTBAY --lines NIGHT,BAY` (any title). City at night from a jungle headland: curved bay with beach lamps, hillside houses, mountains, moon. Quick check: `--scale 30 --samples 4` |
 
 ## Added files
 
