@@ -1,6 +1,8 @@
-"""Adds the neon "RIO NIGHTS" title to the renders from stories/rio_nights_art.py.
-    python stories/rio_nights_title.py   ->  build/art/rio_nights_icon_512.png, rio_nights_thumbnail_1920x1080.png"""
-import os
+"""Adds the neon game title to the renders from stories/rio_nights_art.py.
+    python stories/rio_nights_title.py [--name NIGHTBAY] [--lines NIGHT,BAY]
+    ->  build/art/<slug>_icon_512.png, <slug>_icon_1024.png, <slug>_thumbnail_1920x1080.png
+--name is the one-line title on the thumbnail, --lines the stacked title on the icon."""
+import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ART = os.path.join(HERE, "build", "art")
@@ -37,15 +39,21 @@ def vignette(img, k=0.55):
     img.alpha_composite(dark)
 
 
+argv = sys.argv[1:]
+NAME = argv[argv.index("--name") + 1] if "--name" in argv else "RIO NIGHTS"
+LINES = (argv[argv.index("--lines") + 1] if "--lines" in argv else "RIO,NIGHTS").split(",")
+SLUG = NAME.lower().replace(" ", "_")
+
 banner = Image.open(os.path.join(ART, "banner.png")).convert("RGBA").resize((1920, 1080), Image.LANCZOS)
 vignette(banner, 0.5)
-neon(banner, "RIO NIGHTS", 150, 1920 * 0.27, 150)
-banner.convert("RGB").save(os.path.join(ART, "rio_nights_thumbnail_1920x1080.png"))
+neon(banner, NAME, 150, 1920 * 0.27, 150)
+banner.convert("RGB").save(os.path.join(ART, f"{SLUG}_thumbnail_1920x1080.png"))
 
 icon = Image.open(os.path.join(ART, "icon.png")).convert("RGBA").resize((1024, 1024), Image.LANCZOS)
 vignette(icon, 0.6)
-neon(icon, "RIO", 210, 512, 150, track=0.04)
-neon(icon, "NIGHTS", 150, 512, 320, track=0.04)
-icon.convert("RGB").resize((512, 512), Image.LANCZOS).save(os.path.join(ART, "rio_nights_icon_512.png"))
-icon.convert("RGB").save(os.path.join(ART, "rio_nights_icon_1024.png"))
+size0 = min(210, int(840 / max(1, len(LINES[0])) * 1.35)); size1 = min(size0, int(840 / max(1, len(LINES[-1])) * 1.35))
+neon(icon, LINES[0], size0, 512, 150, track=0.04)
+if len(LINES) > 1: neon(icon, LINES[1], size1, 512, 150 + size0 * 0.55 + size1 * 0.55, track=0.04)
+icon.convert("RGB").resize((512, 512), Image.LANCZOS).save(os.path.join(ART, f"{SLUG}_icon_512.png"))
+icon.convert("RGB").save(os.path.join(ART, f"{SLUG}_icon_1024.png"))
 print("titles done")
