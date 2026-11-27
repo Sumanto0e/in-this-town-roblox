@@ -15,6 +15,12 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
 | `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
 
+## Key art (stills, no voice)
+
+| Output | Files | How |
+|---|---|---|
+| `art/rio_nights/` (Roblox game icon 512/1024 + 1920x1080 thumbnail for "Rio Nights") | `stories/rio_nights_art.py`, `stories/rio_nights_title.py` | `python rt_faces.py && python rt_faces_city.py`, then `python stories/rio_nights_art.py --scale 100 --samples 24` (about 2.5 min on CPU) and `python stories/rio_nights_title.py`. City at night from a jungle headland: curved bay with beach lamps, hillside houses, mountains, moon. Quick check: `--scale 30 --samples 4` |
+
 ## Added files
 
 | File | What it does |
