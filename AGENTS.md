@@ -24,6 +24,12 @@ commit and push your new story files, any engine changes and the finished video 
 - Wants **original-looking** characters and places, not the kit's defaults, so the videos don't look like everyone else's.
 - Likes the aesthetic modern city at sunset (`stories/endless_sunset.*`) and silly + romantic stories with a hook in the first second (`stories/everyone_in_love.*`, about 85 words / 18 s with the fast voice).
 - After a video, offer the YouTube / Instagram / TikTok title + description + hashtags (format in README).
+- **Every video needs a NEW look.** Before writing the scene file, check the "Videos made so far" table in README.md
+  and do not repeat the previous videos' time of day, main set dressing, props, signs or hero design. Change at least:
+  the light/mood (sunset, midnight, noon, rain, snow, indoors...), the hero (new colours, hair, accessories), and the
+  main props/set pieces (build new ones in the story's `.py` and new textures in the story's own textures script).
+  Reusing the engine and `rt_city.py` layout is fine; reusing a previous story's look is not. Add the new look to the README table.
+- The owner's Roblox game is **Nightbay**. Mention it in a video only when the owner asks (e.g. "In this town, Nightbay, ...").
 
 ## When the user gives you an idea (or asks you for one)
 
@@ -41,6 +47,13 @@ commit and push your new story files, any engine changes and the finished video 
    - New signs/posters: draw them in `rt_faces_city.py` (or a new textures script) and point `"textures"` at it. `rainbow_sign(name, text, sub)` makes a rainbow-striped billboard.
    - Scale check: characters are bigger than they look in code. A standing face sits at about z 4.2–4.6 (z 5.2 on the 0.8 crate); for a waist-up two-shot keep the camera 8+ units away at fov ~46, or faces get cut off.
    - A crowd placed with `yaw_to(target - pos)` faces the target; do not add 180.
+   - The city's towers start at |y| = 21. Never put a camera at |y| > 19 below rooftop height (about 110): for giants,
+     put the camera on the avenue (y about -10..10) and pull it back along x by about 4.5–5x the character's scale.
+   - Characters can change size live: `ch.root.scale = (s,)*3; ch.scale = s` (see `size()` in stories/height_followers.py).
+   - Story-only textures: write `stories/<name>_tex.py` that runs `rt_faces_city.py` first (runpy) and then draws its own
+     boards; boards have no alpha, so fill the whole image.
+   - If `rt_voice_fish.py` matches pauses wrongly (a short line gets 0.5 s for nine syllables), list the start time of
+     each sentence-end pause in the story json as `"pauses": [...]` (see stories/height_followers.json).
 4. **Textures:** `python rt_faces.py && python rt_faces_city.py`.
 5. **Check pictures first:** `python rt_render.py -- stories/<name>.json --stills --scale 50` (or with Blender), then `python rt_sheet.py 6` and look at every `build/stills/_sheet*.jpg`. Common problems seen so far: camera inside a lamp pole / toy chest / bed, median trees blocking the avenue, characters outside the narrow frame, faces facing away or upside down. Fix and re-render only the broken shots with `--only id1,id2`.
 6. **Render + finish:** `python make.py stories/<name>.json` (or run `rt_render.py --scale 50 --part 0/2` in the background and then `rt_finish.py`). Long renders: keep checking in the foreground; background jobs die a few minutes after your reply ends.

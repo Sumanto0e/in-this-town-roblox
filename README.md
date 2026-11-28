@@ -14,6 +14,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `floor_is_lava.mp4` | `stories/floor_is_lava.*` | street + rooms, lava slab, crates, tall bookshelf |
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
 | `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
+| `height_followers.mp4` | `stories/height_followers.*` | **noon** city (`fl_noon` / `fl_high` moods, no sun disc), cloud layers, airliners, bus, follower badges over heads, +1K/-1K pop-ups, phone screens, WELCOME TO NIGHTBAY sign, characters that grow live to cloud height; textures in `stories/height_followers_tex.py`; hand-picked `"pauses"` |
 | `everyone_is_gay.mp4` | `stories/everyone_is_gay.*` | city at sunset, rainbow crosswalk + lamp-pole flags, three-tier wedding cake with two tiny grooms, rainbow confetti, crate stage, `pride_sign` billboard (`rainbow_sign()` in `rt_faces_city.py`), roblox rant voice, 13.8 s |
 
 ## Key art (stills, no voice)
@@ -31,7 +32,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `rt_cast.py` | Our own hair styles, accessories, hearts and pigeons for `rt_engine.Char` |
 | `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `City.night()` / `windows(k)` / `lamps(k)`, `car()` hatchbacks, `sunset` and `city_night` moods |
 
-Story json extras: `"voice_id"` (Fish voice), `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
+Story json extras: `"pauses"` (hand-picked sentence-end pause times for `rt_voice_fish.py`), `"voice_id"` (Fish voice), `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
 
 ## Quick start in a Linux / cloud session (no Blender install)
 

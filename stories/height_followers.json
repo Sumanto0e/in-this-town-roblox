@@ -1,0 +1,32 @@
+{
+ "title": "In This Town, Your Height Depends On Your Followers",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "pauses": [1.25, 2.52, 3.85, 4.57, 5.31, 6.03, 7.15, 8.39, 9.63, 10.75, 11.17, 11.98, 14.25, 15.41, 16.22, 17.49, 18.32, 19.13, 20.23, 21.78],
+ "seconds": 21.2,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "textures": "stories/height_followers_tex.py",
+ "fx": {"speed_lines": true, "flash_into": ["rule", "viral", "grow"]},
+ "shots": [
+  {"id": "hook",     "line": "I'm the shortest person in my town."},
+  {"id": "rule",     "line": "In this town, Nightbay, your height depends on your followers."},
+  {"id": "ten",      "line": "Ten followers? You're knee-high."},
+  {"id": "thousand", "line": "A thousand? You can see over the bus."},
+  {"id": "million",  "line": "My neighbor has three million."},
+  {"id": "clouds",   "line": "His head is above the clouds."},
+  {"id": "plane",    "line": "He high-fives airplanes."},
+  {"id": "me",       "line": "Me? Three followers."},
+  {"id": "mom",      "line": "My mom, my grandma, and a pigeon."},
+  {"id": "post",     "line": "Then I posted one video."},
+  {"id": "viral",    "line": "It went viral."},
+  {"id": "grow",     "line": "I shot past the rooftops."},
+  {"id": "past",     "line": "Past the clouds. Past the planes."},
+  {"id": "stuck",    "line": "Nobody can hear me up here."},
+  {"id": "unfollow", "line": "So I begged everyone to unfollow me."},
+  {"id": "loop",     "line": "And now..."}
+ ]
+}
