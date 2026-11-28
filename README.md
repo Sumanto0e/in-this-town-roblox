@@ -14,6 +14,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `floor_is_lava.mp4` | `stories/floor_is_lava.*` | street + rooms, lava slab, crates, tall bookshelf |
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
 | `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
+| `hus_hus.mp4` | `stories/hus_hus.*` | **Nightbay beach at dawn** (pink horizon, sea, sand, palms, promenade lamps, wooden NIGHTBAY BEACH sign), TV-host hero with bow tie + mic, shusher in cardigan + glasses, kicked into the sky until she is a twinkle; voice hand-cut from two Fish takes by `stories/hus_hus_voice.py` (no `rt_voice_fish.py`) |
 | `height_followers.mp4` | `stories/height_followers.*` | **noon** city (`fl_noon` / `fl_high` moods, no sun disc), cloud layers, airliners, bus, follower badges over heads, +1K/-1K pop-ups, phone screens, WELCOME TO NIGHTBAY sign, characters that grow live to cloud height; textures in `stories/height_followers_tex.py`; hand-picked `"pauses"` |
 | `everyone_is_gay.mp4` | `stories/everyone_is_gay.*` | city at sunset, rainbow crosswalk + lamp-pole flags, three-tier wedding cake with two tiny grooms, rainbow confetti, crate stage, `pride_sign` billboard (`rainbow_sign()` in `rt_faces_city.py`), roblox rant voice, 13.8 s |
 

@@ -54,6 +54,12 @@ commit and push your new story files, any engine changes and the finished video 
      boards; boards have no alpha, so fill the whole image.
    - If `rt_voice_fish.py` matches pauses wrongly (a short line gets 0.5 s for nine syllables), list the start time of
      each sentence-end pause in the story json as `"pauses": [...]` (see stories/height_followers.json).
+   - Gag shorts with interruptions (two characters cutting each other off): build `vo.wav` + `words.json` yourself from
+     the Fish take(s) with a `stories/<name>_voice.py` (see `stories/hus_hus_voice.py`: clips cut by hand, sped up, laid
+     over the end of the other line), then run `rt_render.py` and `rt_finish.py` directly instead of `make.py`.
+     Scene files can read `build/words.json` / `build/shots.json` to sync motion to syllables.
+   - Cloud sessions restart now and then and kill long jobs: render in foreground chunks with `--from/--to` (about 3 s
+     of video per call) and check that every even frame exists before `rt_finish.py`.
 4. **Textures:** `python rt_faces.py && python rt_faces_city.py`.
 5. **Check pictures first:** `python rt_render.py -- stories/<name>.json --stills --scale 50` (or with Blender), then `python rt_sheet.py 6` and look at every `build/stills/_sheet*.jpg`. Common problems seen so far: camera inside a lamp pole / toy chest / bed, median trees blocking the avenue, characters outside the narrow frame, faces facing away or upside down. Fix and re-render only the broken shots with `--only id1,id2`.
 6. **Render + finish:** `python make.py stories/<name>.json` (or run `rt_render.py --scale 50 --part 0/2` in the background and then `rt_finish.py`). Long renders: keep checking in the foreground; background jobs die a few minutes after your reply ends.

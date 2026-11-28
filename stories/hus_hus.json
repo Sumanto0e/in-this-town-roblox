@@ -1,0 +1,77 @@
+{
+ "title": "In This Town, Nightbay... HUS HUS HUS",
+ "voice": "hand:stories/hus_hus_voice.py",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "seconds": 10.6,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "cut_lead": 0.04,
+ "textures": "stories/hus_hus_tex.py",
+ "fx": {
+  "speed_lines": true,
+  "flash_into": [
+   "kick",
+   "win"
+  ]
+ },
+ "shots": [
+  {
+   "id": "intro",
+   "line": "In this town, Nightbay\u2014"
+  },
+  {
+   "id": "hus1",
+   "line": "HUS! HUS! HUS!"
+  },
+  {
+   "id": "try2",
+   "line": "In this\u2014"
+  },
+  {
+   "id": "hus2",
+   "line": "HUS! HUS! HUS!"
+  },
+  {
+   "id": "try3",
+   "line": "In this\u2014"
+  },
+  {
+   "id": "hus3",
+   "line": "HUS! HUS! HUS! HUS!"
+  },
+  {
+   "id": "try4",
+   "line": "In\u2014"
+  },
+  {
+   "id": "hus4",
+   "line": "HUS! HUS!"
+  },
+  {
+   "id": "try5",
+   "line": "In this town\u2014"
+  },
+  {
+   "id": "hus5",
+   "line": "HUS! HUS! HUS!"
+  },
+  {
+   "id": "try6",
+   "line": "In th\u2014"
+  },
+  {
+   "id": "kick",
+   "line": "HUS! HU\u2014"
+  },
+  {
+   "id": "fly",
+   "line": "AAAAAAAAAH!"
+  },
+  {
+   "id": "win",
+   "line": "In this town, Nightbay."
+  }
+ ]
+}
