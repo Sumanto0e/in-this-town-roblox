@@ -1,0 +1,90 @@
+{
+ "title": "In This Town, Everyone Works. Except Me.",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "seconds": 15.4,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "textures": "stories/doomscroll_tex.py",
+ "fx": {
+  "speed_lines": true,
+  "flash_into": [
+   "rule",
+   "buzz",
+   "boss"
+  ]
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "line": "Everyone in my town works."
+  },
+  {
+   "id": "except",
+   "line": "Except me."
+  },
+  {
+   "id": "rule",
+   "line": "In this town, even babies have jobs."
+  },
+  {
+   "id": "baby",
+   "line": "The baby is a lawyer."
+  },
+  {
+   "id": "dog",
+   "line": "My dog delivers pizza."
+  },
+  {
+   "id": "gran",
+   "line": "Grandma drives a crane."
+  },
+  {
+   "id": "me",
+   "line": "Me? I'm doomscrolling."
+  },
+  {
+   "id": "hours",
+   "line": "Nine hours. Same reel."
+  },
+  {
+   "id": "buzz",
+   "line": "Then a job offer popped up."
+  },
+  {
+   "id": "job",
+   "line": "Professional doomscroller."
+  },
+  {
+   "id": "pay",
+   "line": "A million a month."
+  },
+  {
+   "id": "boss",
+   "line": "Now my boss yells: SCROLL FASTER!"
+  },
+  {
+   "id": "loop",
+   "line": "So now..."
+  }
+ ],
+ "pauses": [
+  1.05,
+  1.68,
+  3.37,
+  4.28,
+  5.44,
+  6.59,
+  7.02,
+  7.97,
+  8.74,
+  9.42,
+  10.49,
+  11.69,
+  12.49,
+  14.24
+ ]
+}

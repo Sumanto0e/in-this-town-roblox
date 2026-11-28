@@ -54,6 +54,8 @@ commit and push your new story files, any engine changes and the finished video 
      boards; boards have no alpha, so fill the whole image.
    - If `rt_voice_fish.py` matches pauses wrongly (a short line gets 0.5 s for nine syllables), list the start time of
      each sentence-end pause in the story json as `"pauses": [...]` (see stories/height_followers.json).
+     Do not end a line with a quote mark (`yells, "Scroll faster!"`): the `!"` is not seen as a sentence end. Write
+     `yells: SCROLL FASTER!` instead.
    - Gag shorts with interruptions (two characters cutting each other off): build `vo.wav` + `words.json` yourself from
      the Fish take(s) with a `stories/<name>_voice.py` (see `stories/hus_hus_voice.py`: clips cut by hand, sped up, laid
      over the end of the other line), then run `rt_render.py` and `rt_finish.py` directly instead of `make.py`.
