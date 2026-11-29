@@ -1,0 +1,31 @@
+{
+ "title": "In This Town, Every Lie Makes It Snow",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "pauses": [0.95, 1.73, 3.45, 4.25, 5.02, 6.34, 6.82, 8.42, 9.51, 9.96, 10.68, 11.42, 13.11, 13.85, 15.56, 16.38, 17.12, 18.06],
+ "seconds": 19.4,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "interp": true,
+ "look": "bright",
+ "captions": "one",
+ "textures": "stories/lie_snow_tex.py",
+ "fx": {"speed_lines": false, "flash_into": ["mayor", "no"]},
+ "shots": [
+  {"id": "hook",   "line": "It's snowing in July. Someone lied."},
+  {"id": "rule",   "line": "In this town, every lie makes it snow."},
+  {"id": "small",  "line": "Small lies? A few flakes."},
+  {"id": "mayor",  "line": "The mayor promised free pizza. Blizzard."},
+  {"id": "dad",    "line": "Dad said: five minutes away. He's a snowman now."},
+  {"id": "me",     "line": "Me? I never lie. Always sunny."},
+  {"id": "crush",  "line": "Then my crush asked: do you like me?"},
+  {"id": "no",     "line": "I said: No."},
+  {"id": "buried", "line": "The whole town vanished under snow."},
+  {"id": "dig",    "line": "She dug me out."},
+  {"id": "knew",   "line": "She smiled. She already knew."},
+  {"id": "loop",   "line": "That's why it's snowing in July."}
+ ]
+}

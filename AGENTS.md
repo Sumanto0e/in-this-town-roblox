@@ -52,6 +52,8 @@ commit and push your new story files, any engine changes and the finished video 
    - A crowd placed with `yaw_to(target - pos)` faces the target; do not add 180.
    - The city's towers start at |y| = 21. Never put a camera at |y| > 19 below rooftop height (about 110): for giants,
      put the camera on the avenue (y about -10..10) and pull it back along x by about 4.5–5x the character's scale.
+   - In `rt_suburb.py` the houses start at |y| = 14 (fences at 10.5): keep cameras at |y| < 9 near the ground, and for
+     `E.orbit` round someone on the south sidewalk use angles around 180 so the camera stays over the street.
    - Characters can change size live: `ch.root.scale = (s,)*3; ch.scale = s` (see `size()` in stories/height_followers.py).
    - Story-only textures: write `stories/<name>_tex.py` that runs `rt_faces_city.py` first (runpy) and then draws its own
      boards; boards have no alpha, so fill the whole image.
