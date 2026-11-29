@@ -1,0 +1,31 @@
+{
+ "title": "In This Town, Your Balloon Floats As High As You're Happy",
+ "voice": "fish:roblox rant",
+ "voice_id": "5355e61fa47849b4bac5a3417837eb58",
+ "pitch": 1.0,
+ "pauses": [1.44, 3.65, 4.09, 4.73, 5.70, 6.42, 6.92, 7.78, 9.24, 10.12, 10.91, 11.47, 12.00, 13.33, 14.57],
+ "seconds": 15.8,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "interp": true,
+ "look": "bright",
+ "captions": "one",
+ "textures": "stories/balloon_happy_tex.py",
+ "fx": {"speed_lines": false, "flash_into": ["jump", "off"]},
+ "shots": [
+  {"id": "hook",   "line": "My balloon used to drag on the ground."},
+  {"id": "rule",   "line": "In this town, your balloon floats as high as you're happy."},
+  {"id": "kids",   "line": "Kids? Sky high."},
+  {"id": "gramps", "line": "Grandpa won bingo. Outer space."},
+  {"id": "mine",   "line": "Mine? Dragging behind me."},
+  {"id": "ask",    "line": "Then she asked to share my cotton candy."},
+  {"id": "jump",   "line": "My balloon jumped."},
+  {"id": "hand",   "line": "She held my hand."},
+  {"id": "off",    "line": "It took off. With me."},
+  {"id": "foot",   "line": "She grabbed my foot and laughed."},
+  {"id": "both",   "line": "Her balloon pulled us both up."},
+  {"id": "loop",   "line": "Now my balloon never touches the ground."}
+ ]
+}
