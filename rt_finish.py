@@ -2,7 +2,12 @@
 python rt_finish.py stories/<story>.json [--preview]
 Reads build/frames/f_#####.jpg, build/words.json, build/shots.json, build/vo.wav. Writes build/FINAL.mp4.
 Captions follow the real shorts: two or three words at a time, heavy white letters with a black edge,
-the word being spoken turns yellow, sitting just under the middle of the screen."""
+the word being spoken turns yellow, sitting just under the middle of the screen.
+Story json options (all optional):
+  "captions": "one"   one big lime-yellow word at a time, mid-screen (the look of the bright "rich town" shorts)
+  "look": "bright"    high-key finish: little bloom, no vignette or colour fringing, more saturation, a sharpen pass
+  "interp": true      frames that were not rendered ("every": 2) are made by optical-flow in-betweening, not
+                      by holding the last frame, so camera moves play smooth at 30 fps"""
 import sys, os, json, subprocess, re, math
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -14,6 +19,7 @@ if not os.path.exists(FONT):   # Linux / Mac: the nearest heavy font we can find
 
 
 def cards(words, max_words=3, max_chars=15):
+    if max_words == 1: return [[w] for w in words]
     """Group words into caption cards: never across a shot or a sentence end."""
     out = []; cur = []
     for i, w in enumerate(words):
@@ -27,9 +33,9 @@ def cards(words, max_words=3, max_chars=15):
 
 
 class Captions:
-    def __init__(self, words, W, H, total):
-        self.W, self.H = W, H; self.size = int(W * 0.074); self.font = ImageFont.truetype(FONT, self.size)
-        self.cards = cards(words); self.cache = {}
+    def __init__(self, words, W, H, total, one=False):
+        self.one = one; self.W, self.H = W, H; self.size = int(W * (0.1 if one else 0.074)); self.font = ImageFont.truetype(FONT, self.size)
+        self.cards = cards(words, 1 if one else 3); self.cache = {}
         self.times = []
         for i, c in enumerate(self.cards):
             t0 = c[0]["t0"] - 0.03; t1 = self.cards[i + 1][0]["t0"] - 0.03 if i + 1 < len(self.cards) else total
@@ -52,7 +58,7 @@ class Captions:
         for li, ln in enumerate(lines):
             x = (tw - (sum(widths[i] for i in ln) + space * (len(ln) - 1))) / 2; y = pad + li * lh - self.size * 0.12
             for i in ln:
-                col = (255, 232, 30, 255) if i == active else (255, 255, 255, 255)
+                col = (226, 255, 40, 255) if self.one else ((255, 232, 30, 255) if i == active else (255, 255, 255, 255))
                 d.text((x + 5, y + 7), txt[i], font=f, fill=(0, 0, 0, 150), stroke_width=sw, stroke_fill=(0, 0, 0, 150))
                 d.text((x, y), txt[i], font=f, fill=col, stroke_width=sw, stroke_fill=(0, 0, 0, 255))
                 x += widths[i] + space
@@ -68,7 +74,7 @@ class Captions:
                 a = self._render(ci, active)
                 k = min(1.0, (t - t0) / 0.07); sc = 0.82 + 0.18 * (1 - (1 - k) ** 3) + 0.05 * math.sin(k * math.pi)
                 if abs(sc - 1) > 0.004: a = cv2.resize(a, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
-                h, w = a.shape[:2]; cx, cy = self.W // 2, int(self.H * 0.68)
+                h, w = a.shape[:2]; cx, cy = self.W // 2, int(self.H * (0.56 if self.one else 0.68))
                 x0, y0 = cx - w // 2, cy - h // 2
                 x1, y1 = max(0, x0), max(0, y0); x2, y2 = min(self.W, x0 + w), min(self.H, y0 + h)
                 sub = a[y1 - y0:y2 - y0, x1 - x0:x2 - x0]
@@ -80,7 +86,7 @@ class Captions:
 VIG = {}
 
 
-def grade(f, glow=0.34, sat=0.97, contrast=1.1, lift=0.9):
+def grade(f, glow=0.34, sat=0.97, contrast=1.1, lift=0.9, vig=0.2, fringe=True):
     """Roblox-style finish: soft bloom on bright parts, a firmer contrast curve, a slight dark vignette and a hint of colour fringing at the edges."""
     f = 255.0 * (f / 255.0) ** lift           # open the shadows a little (night shots)
     small = cv2.resize(f, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA)
@@ -92,11 +98,35 @@ def grade(f, glow=0.34, sat=0.97, contrast=1.1, lift=0.9):
     h, w = f.shape[:2]
     if (h, w) not in VIG:
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / 1.414
-        VIG[(h, w)] = (1.0 - 0.2 * np.clip(r - 0.45, 0, 1) ** 1.5 * 2.2)[..., None]
-    f = f * VIG[(h, w)]
-    s = max(1, int(w * 0.0016))   # tiny red/blue split, strongest feel at the edges
-    f[..., 2] = np.roll(f[..., 2], s, axis=1); f[..., 0] = np.roll(f[..., 0], -s, axis=1)
+        VIG[(h, w, vig)] = (1.0 - vig * np.clip(r - 0.45, 0, 1) ** 1.5 * 2.2)[..., None]
+    if vig > 0: f = f * VIG[(h, w, vig)]
+    if fringe:
+        s = max(1, int(w * 0.0016))   # tiny red/blue split, strongest feel at the edges
+        f[..., 2] = np.roll(f[..., 2], s, axis=1); f[..., 0] = np.roll(f[..., 0], -s, axis=1)
     return f
+
+
+LOOKS = {"default": dict(), "bright": dict(glow=0.12, sat=1.22, contrast=1.04, lift=0.96, vig=0.0, fringe=False)}
+
+
+def sharpen(f, k=0.55):
+    return f + (f - cv2.GaussianBlur(f, (0, 0), 1.6)) * k
+
+
+DIS = None
+
+
+def inbetween(a, b):
+    """Optical-flow middle frame between rendered frames a and b (both uint8 BGR)."""
+    global DIS
+    if DIS is None: DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    h, w = a.shape[:2]; sc = 0.5
+    ga = cv2.cvtColor(cv2.resize(a, None, fx=sc, fy=sc), cv2.COLOR_BGR2GRAY); gb = cv2.cvtColor(cv2.resize(b, None, fx=sc, fy=sc), cv2.COLOR_BGR2GRAY)
+    fab = cv2.resize(DIS.calc(ga, gb, None), (w, h)) / sc; fba = cv2.resize(DIS.calc(gb, ga, None), (w, h)) / sc
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    wa = cv2.remap(a, xx - fab[..., 0] * 0.5, yy - fab[..., 1] * 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    wb = cv2.remap(b, xx - fba[..., 0] * 0.5, yy - fba[..., 1] * 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return ((wa.astype(np.float32) + wb.astype(np.float32)) * 0.5).astype(np.uint8)
 
 
 def speed_lines(W, H, seed, n=46):
@@ -116,7 +146,9 @@ def main(story_path, preview=False):
     first = cv2.imread(os.path.join(BUILD, "frames", "f_00000.jpg")); H, W = first.shape[:2]
     UP = (1080, 1920) if (W < 1080 and not preview) else None   # frames rendered small: scale up before grading
     if UP: W, H = UP
-    caps = Captions(words, W, H, total)
+    caps = Captions(words, W, H, total, one=story.get("captions") == "one")
+    look = LOOKS.get(story.get("look", "default"), {}); interp = story.get("interp", False)
+    cuts = [round(s["t0"] * fps) for s in shots]
     n = int(round(total * fps)); out = os.path.join(BUILD, "preview.mp4" if preview else "FINAL.mp4")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", os.path.join(BUILD, "vo.wav"),
            "-c:v", "libx264", "-preset", "medium" if not preview else "veryfast", "-crf", "16" if not preview else "22", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
@@ -129,10 +161,13 @@ def main(story_path, preview=False):
     for i in range(n):
         t = i / fps; fp = os.path.join(BUILD, "frames", f"f_{i:05d}.jpg")
         fr = cv2.imread(fp)
-        if fr is None: fr = last; missing += 1
-        last = fr
+        if fr is None:
+            nxt = cv2.imread(os.path.join(BUILD, "frames", f"f_{i + 1:05d}.jpg")) if interp else None
+            fr = inbetween(last, nxt) if (nxt is not None and last is not None and (i + 1) not in cuts) else last; missing += 1
+        else: last = fr
         if UP and fr.shape[1] != W: fr = cv2.resize(fr, (W, H), interpolation=cv2.INTER_LANCZOS4)
-        f = grade(fr.astype(np.float32))
+        f = grade(fr.astype(np.float32), **look)
+        if story.get("look") == "bright": f = sharpen(f)
         if fx.get("speed_lines", True) and t < hook_end:
             k = 1.0 - max(0.0, (t - hook_end * 0.55) / (hook_end * 0.45)); f = f * (1 - lines[(i // max(1, fps // 15)) % 3] * 0.85 * k) + 255.0 * lines[(i // max(1, fps // 15)) % 3] * 0.85 * k
         for ft in flashes:

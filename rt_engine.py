@@ -485,6 +485,25 @@ def cam(pos, target, fov=40.0, roll=0.0, dof=None):
     if dof: c.data.dof.focus_distance = dof[0]; c.data.dof.aperture_fstop = dof[1]
 
 
+def cam_path(t, T, keys, roll=0.0):
+    """A moving camera: keys = [(u, pos, target, fov), ...] with u from 0 to 1 over the shot. Eased between keys,
+    so a shot can crane up, swoop past a tower or drop from a drone view in one smooth move. Returns the position."""
+    u = 0.0 if T <= 0 else min(1.0, max(0.0, t / T))
+    for (u0, p0, q0, f0), (u1, p1, q1, f1) in zip(keys, keys[1:]):
+        if u <= u1 or (u1, p1) == keys[-1][:2]:
+            k = 0.0 if u1 <= u0 else min(1.0, max(0.0, (u - u0) / (u1 - u0))); k = k * k * (3 - 2 * k)
+            pos = tuple(a + (b - a) * k for a, b in zip(p0, p1)); tgt = tuple(a + (b - a) * k for a, b in zip(q0, q1))
+            cam(pos, tgt, f0 + (f1 - f0) * k, roll); return pos
+    p, q, f = keys[-1][1:]; cam(p, q, f, roll); return p
+
+
+def orbit(t, T, centre, radius, height, a0, a1, fov=40.0, look_z=None, lift=0.0):
+    """Circle round a point (angles in degrees, 0 = camera on the -Y side), eased; optional rise while circling."""
+    k = 0.0 if T <= 0 else min(1.0, max(0.0, t / T)); k = k * k * (3 - 2 * k); a = math.radians(a0 + (a1 - a0) * k)
+    pos = (centre[0] + math.sin(a) * radius, centre[1] - math.cos(a) * radius, height + lift * k)
+    cam(pos, (centre[0], centre[1], centre[2] if look_z is None else look_z), fov); return pos
+
+
 def point_light(name, collection, loc, rgb, watts, radius=0.5, shadow=True, parent=None):
     d = bpy.data.lights.new(name, "POINT"); d.energy = watts; d.color = lin(rgb)[:3]; d.shadow_soft_size = radius; d.use_shadow = shadow
     o = bpy.data.objects.new(name, d); collection.objects.link(o); o.location = loc

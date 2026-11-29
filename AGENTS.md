@@ -29,6 +29,9 @@ commit and push your new story files, any engine changes and the finished video 
   the light/mood (sunset, midnight, noon, rain, snow, indoors...), the hero (new colours, hair, accessories), and the
   main props/set pieces (build new ones in the story's `.py` and new textures in the story's own textures script).
   Reusing the engine and `rt_city.py` layout is fine; reusing a previous story's look is not. Add the new look to the README table.
+- **Default to the bright style** (README "Bright style"): moving camera every shot (`E.cam_path`, `E.orbit`), wide shots
+  with small characters in a clear place, `"look": "bright"`, `"captions": "one"`, `"interp": true`. A dark/moody look
+  is fine when the story needs it (night, horror), but the camera still moves.
 - The owner's Roblox game is **Nightbay**. Mention it in a video only when the owner asks (e.g. "In this town, Nightbay, ...").
 
 ## When the user gives you an idea (or asks you for one)
@@ -69,6 +72,6 @@ commit and push your new story files, any engine changes and the finished video 
 
 ## Keep the look right
 
-- Roblox-like proportions, dark or strong clothes, texture on every surface, crisp block edges.
+- Roblox-like proportions, strong clothes (light colours are fine in the bright style), texture on every surface, crisp block edges.
 - Voice only: no sound effects, no music.
 - Keep `rt_engine.py` and `rt_city.py` story-free. Story things go in the story's own `.py`.

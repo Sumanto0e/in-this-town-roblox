@@ -14,6 +14,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `floor_is_lava.mp4` | `stories/floor_is_lava.*` | street + rooms, lava slab, crates, tall bookshelf |
 | `endless_sunset.mp4` | `stories/endless_sunset.*` | **new look**: `rt_city.py` sunset city, `rt_faces_city.py` faces, own hair styles and cast |
 | `everyone_in_love.mp4` | `stories/everyone_in_love.*` | city at sunset + midnight, `rt_cast.py` cast, props (bread with veil, mailbox, traffic light, cake, phone with screens), roblox rant voice |
+| `soulmate_distance.mp4` | `stories/soulmate_distance.*` | **first bright-style video**: `rt_skyline.py` (ultra-tall slim towers, green park, fluffy clouds), bright -> pink twilight -> night, moving camera every shot, glowing 3D distance numbers counting live, brick SCHOOL, beach + parasol, plane cabin, house at night, dark hallway, monster jumpscare; one-word captions, `"look": "bright"`, `"interp": true` |
 | `doomscroll.mp4` | `stories/doomscroll.*` | **rainy overcast morning** (`rainy` mood, rain streaks in front of the camera, mirror puddles, umbrellas, briefcases), crane with Grandma in the cab, blocky delivery dog with a pizza box, baby lawyer with OBJECTION! bubble, a dark cosy room (`den` mood: couch, blanket, rainy window, spinning wall clock), phone feed/offer/salary/boss screens, boss with megaphone, cash rain; textures in `stories/doomscroll_tex.py` |
 | `hus_hus.mp4` | `stories/hus_hus.*` | **Nightbay beach at dawn** (pink horizon, sea, sand, palms, promenade lamps, wooden NIGHTBAY BEACH sign), TV-host hero with bow tie + mic, shusher in cardigan + glasses, kicked into the sky until she is a twinkle; voice hand-cut from two Fish takes by `stories/hus_hus_voice.py` (no `rt_voice_fish.py`) |
 | `height_followers.mp4` | `stories/height_followers.*` | **noon** city (`fl_noon` / `fl_high` moods, no sun disc), cloud layers, airliners, bus, follower badges over heads, +1K/-1K pop-ups, phone screens, WELCOME TO NIGHTBAY sign, characters that grow live to cloud height; textures in `stories/height_followers_tex.py`; hand-picked `"pauses"` |
@@ -32,6 +33,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `rt_voice_fish.py` | Word timings + pause trimming for one Fish Audio take (`build/fish_raw.mp3`) |
 | `rt_faces_city.py` | Our own face sheet (same 16 names) + neon shop signs, LED clock signs, banners, `rainbow_sign(name, text, sub)` rainbow billboards |
 | `rt_cast.py` | Our own hair styles, accessories, hearts and pigeons for `rt_engine.Char` |
+| `rt_skyline.py` | Bright park city for the bright style: ultra-tall slim glass towers (gold rings, rooftop platforms, spires), pastel mid-rises with balconies, walkway + lawns + trees + lamps, clouds at every height; moods `bright`, `twilight`, `sky_night`; `Skyline.night(k)` |
 | `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `City.night()` / `windows(k)` / `lamps(k)`, `car()` hatchbacks, `sunset` and `city_night` moods |
 
 Story json extras: `"pauses"` (hand-picked sentence-end pause times for `rt_voice_fish.py`), `"voice_id"` (Fish voice), `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
@@ -43,6 +45,19 @@ pip install --break-system-packages edge-tts numpy opencv-python-headless pillow
 # voice: make build/fish_raw.mp3 with the Fish Audio connector (see AGENTS.md), then
 python make.py stories/endless_sunset.json
 ```
+
+## Bright style (since `soulmate_distance`)
+
+Learned from a reference short the owner liked (bright "rich town" style). What makes it look good, and how to get it here:
+
+- **The camera always moves**: every shot is a crane, orbit, drone or tracking move, about 1–2 s each. Use
+  `E.cam_path(t, T, [(u, pos, target, fov), ...])` and `E.orbit(t, T, centre, radius, height, a0, a1)`.
+- **Small people, big places**: mostly wide shots; close-ups only for reactions. A clear, different place for each line.
+- **Bright and saturated**: `"look": "bright"` in the story json (little bloom, no vignette, more saturation, sharpen),
+  light clothes are fine, blue sky + big clouds (`rt_skyline.py`, moods `bright` / `twilight` / `sky_night`).
+- **Vertical design**: tall slim towers fill the 9:16 frame; look up at them from low cameras.
+- **Smooth 30 fps**: keep `"every": 2` (render time) and add `"interp": true`: the skipped frames are made by optical flow.
+- **One word at a time**: `"captions": "one"` (big lime-yellow word mid-screen).
 
 ## Posting template (YouTube Shorts / IG Reels / TikTok)
 
