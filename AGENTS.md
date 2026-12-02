@@ -76,6 +76,15 @@ commit and push your new story files, any engine changes and the finished video 
 6. **Render + finish:** `python make.py stories/<name>.json` (or run `rt_render.py --scale 50 --part 0/2` in the background and then `rt_finish.py`). Long renders: keep checking in the foreground; background jobs die a few minutes after your reply ends.
 7. Look at a few frames of `build/FINAL.mp4`, copy it to `videos/<name>.mp4`, send it to the user, then **commit and push** (`build/` is ignored).
 
+## Songs the owner sings (stories/stop_the_wedding.*)
+
+- When the owner sends their own finished song (voice + music), **use it exactly as it is**: only take out the noise
+  (`noisereduce`, non-stationary, prop_decrease ~0.7). Do not re-time, stretch, re-mix, add echo or move the music.
+  Ask for the final mix instead of trying to sync separate voice + guitar takes yourself.
+- `loudnorm` in ffmpeg outputs 192 kHz: always add `aresample=48000` after it when reading raw samples back.
+- Lip sync: write per-frame loudness of the dry vocal to `build/mouth.json` and swap rest / sing / shout faces from it.
+- Captions are the song's lyrics; with no word timestamps, place them by hand from the phrase gaps.
+
 ## Keep the look right
 
 - Roblox-like proportions, strong clothes (light colours are fine in the bright style), texture on every surface, crisp block edges.

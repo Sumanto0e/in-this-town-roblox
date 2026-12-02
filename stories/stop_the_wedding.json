@@ -1,0 +1,80 @@
+{
+ "title": "Stop the Wedding (versi Bahasa Indonesia)",
+ "voice": "hand:stories/stop_the_wedding_voice.py",
+ "note": "The owner's own finished song (singing + guitar), only denoised. Indonesian lyrics, after a Roblox 'Stop the wedding' meme short. Lyric times are hand-placed.",
+ "seconds": 36.1,
+ "fps": 30,
+ "samples": 4,
+ "render_scale": 50,
+ "every": 2,
+ "interp": true,
+ "cut_lead": 0.05,
+ "textures": "stories/stop_the_wedding_tex.py",
+ "fx": {
+  "speed_lines": false,
+  "flash_into": [
+   "aaaa",
+   "stop1",
+   "stop2"
+  ]
+ },
+ "shots": [
+  {
+   "id": "intro",
+   "line": "nggak.. jangan.."
+  },
+  {
+   "id": "aaaa",
+   "line": "AAAAAAA!!"
+  },
+  {
+   "id": "spin",
+   "line": "kagak usah buang waktu"
+  },
+  {
+   "id": "walk",
+   "line": "buat ngegalau"
+  },
+  {
+   "id": "pierwide",
+   "line": "tanda bahaya, udah jelas"
+  },
+  {
+   "id": "stop1",
+   "line": "STOP NIKAHNYA!"
+  },
+  {
+   "id": "hold1",
+   "line": ""
+  },
+  {
+   "id": "altar",
+   "line": "JANGAN KAWIN!!"
+  },
+  {
+   "id": "hold2",
+   "line": ""
+  },
+  {
+   "id": "tulips",
+   "line": "biarpun catering dah lunas, tamu nungguin"
+  },
+  {
+   "id": "run",
+   "line": "mending lu kabur, atau nyesel"
+  },
+  {
+   "id": "stop2",
+   "line": "STOP NIKAHNYA!"
+  },
+  {
+   "id": "carry",
+   "line": "JANGAN KAWIN!!"
+  },
+  {
+   "id": "hold3",
+   "line": ""
+  }
+ ],
+ "look": "bright"
+}

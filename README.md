@@ -21,6 +21,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `hus_hus.mp4` | `stories/hus_hus.*` | **Nightbay beach at dawn** (pink horizon, sea, sand, palms, promenade lamps, wooden NIGHTBAY BEACH sign), TV-host hero with bow tie + mic, shusher in cardigan + glasses, kicked into the sky until she is a twinkle; voice hand-cut from two Fish takes by `stories/hus_hus_voice.py` (no `rt_voice_fish.py`) |
 | `height_followers.mp4` | `stories/height_followers.*` | **noon** city (`fl_noon` / `fl_high` moods, no sun disc), cloud layers, airliners, bus, follower badges over heads, +1K/-1K pop-ups, phone screens, WELCOME TO NIGHTBAY sign, characters that grow live to cloud height; textures in `stories/height_followers_tex.py`; hand-picked `"pauses"` |
 | `everyone_is_gay.mp4` | `stories/everyone_is_gay.*` | city at sunset, rainbow crosswalk + lamp-pole flags, three-tier wedding cake with two tiny grooms, rainbow confetti, crate stage, `pride_sign` billboard (`rainbow_sign()` in `rt_faces_city.py`), roblox rant voice, 13.8 s |
+| `stop_the_wedding.mp4` | `stories/stop_the_wedding.*`, `audio/stop_the_wedding/` | **lakeside wedding at lilac dusk** (`lilac_dusk` / `lilac_close` moods): peach sun disc over a lilac lake, long wooden pier with lanterns, white flower arch, white chairs + string lights, lavender field, tulip field, blossom trees, firefly sparkles, WELCOME REX & MIRA sign; runaway bride Lulu (lilac pony, flower crown, see-through veil, knee-length flared gown), groom Rex carrying her off; bride faces with lashes + big AAAA mouth (`stories/stop_the_wedding_tex.py`), **mouth synced to the owner's singing** (`build/mouth.json`); the owner's OWN song (sung + guitar), only denoised (`stories/stop_the_wedding_voice.py`), Indonesian lyric captions, bright look |
 
 ## Key art (stills, no voice)
 
@@ -39,6 +40,8 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | `rt_suburb.py` | Sunny summer suburb: street with yellow centre line, sidewalks, pastel gable-roof houses with picket fences, mailboxes, palms, backyard pools, town square with a white domed town hall and podium; moods `summer`, `summer_storm` |
 | `rt_skyline.py` | Bright park city for the bright style: ultra-tall slim glass towers (gold rings, rooftop platforms, spires), pastel mid-rises with balconies, walkway + lawns + trees + lamps, clouds at every height; moods `bright`, `twilight`, `sky_night`; `Skyline.night(k)` |
 | `rt_city.py` | Modern city set: towers with lit window grids, neon storefronts, avenue + median, lamps, benches, crosswalks, sun disc (`City.set_sun(k)`), `City.night()` / `windows(k)` / `lamps(k)`, `car()` hatchbacks, `sunset` and `city_night` moods |
+
+Own-song shorts (the owner sings): put the recordings in `audio/<name>/`, build `vo.wav` + `words.json` + `mouth.json` with `stories/<name>_voice.py` (see `stories/stop_the_wedding_voice.py`: use the owner's own mix as is, only denoise it), then run `rt_render.py` and `rt_finish.py`.
 
 Story json extras: `"pauses"` (hand-picked sentence-end pause times for `rt_voice_fish.py`), `"voice_id"` (Fish voice), `"pitch"` (Fish voice pitch factor, 0.805), `"render_scale"` (50 on CPU), `"every"` (2 = render every other frame), `"textures"` (extra texture script).
 
