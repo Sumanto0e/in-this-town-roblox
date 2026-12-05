@@ -28,6 +28,7 @@ Not affiliated with Roblox. The avatars are our own blocky look-alikes built in 
 | Output | Files | How |
 |---|---|---|
 | `art/rio_nights/`, `art/nightbay/` (Roblox game icon 512/1024 + 1920x1080 thumbnail; the game was renamed from Rio Nights to Nightbay) | `stories/rio_nights_art.py`, `stories/rio_nights_title.py` | `python rt_faces.py && python rt_faces_city.py`, then `python stories/rio_nights_art.py --scale 100 --samples 24` (about 2.5 min on CPU) and `python stories/rio_nights_title.py --name NIGHTBAY --lines NIGHT,BAY` (any title). City at night from a jungle headland: curved bay with beach lamps, hillside houses, mountains, moon. Quick check: `--scale 30 --samples 4` |
+| `art/angkot_terakhir/` (Roblox horror game "Angkot Terakhir": icon 1024/512 + 1920x1080 thumbnail, no text) | `stories/angkot_art.py` | `python rt_faces.py && python rt_faces_city.py`, then `python stories/angkot_art.py --scale 100 --samples 20` (about 14 min on a 2-core CPU; quick check `--scale 30 --samples 4`). **Foggy mountain road at night** with world volume fog (`fog()`), a Suzuki Carry style angkot built from scratch (square chrome headlights, slatted grille, raked windshield, route board, sliding door, stripe, rust, mud) with spot-light headlight beams and a sickly green interior, and a pocong (shroud tied at head, neck and feet, sunken eye sockets, glowing eyes, cotton in the nostrils) |
 
 ## Added files
 
